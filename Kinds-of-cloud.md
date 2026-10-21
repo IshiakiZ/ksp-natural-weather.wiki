@@ -275,6 +275,13 @@ layers, and wisps from a pattern ([Rework](Rework)).
 | The hole a rocket leaves | no | with the user's ask that a rocket stir and curl the cloud it goes through: a hole and a falling streak in a thin cold layer; a stirred, curling wake in a thick one |
 | Noctilucent | no | high latitudes, summer twilight; after a launch |
 
+(The "Now" column is as it was written, on 2026-10-12, before 0.3.0. Made since, by 0.5.0: heaps built of lumps upon lumps,
+domes wider than tall, and in the usual sky shallow under their lid, their tops spreading into pads by evening;
+stratocumulus as pillows, in rafts and cells, as much of the sky as its weather says, and from orbit decks in closed cells;
+altocumulus as soft, frayed cloudlets in loose rows, the thinnest in wisps with holes; storms with anvils, and a hurricane's
+arms; fog by kind; the halo's ring with its tangent arcs, the sun pillar and the moon's ring; a craft's path through cloud
+and the hole its engines burn. [Clouds](Clouds) says how each is drawn.)
+
 ## 7. What to do first
 
 1. **Make the usual sky the usual sky.** Fair weather as shallow, wide heaps under a lid, with spreading tops and
@@ -288,6 +295,51 @@ layers, and wisps from a pattern ([Rework](Rework)).
 5. **A rocket and the cloud**: its trail, the hole and the stirred wake.
 6. **Fog by kind, mountain cloud**, then the rare ones.
 
+## 8. How much of each (2026-10-18)
+
+The owner, 2026-10-17: "the clouds, I feel like, are way too tiny. They should be able to be way bigger, and the atmosphere
+feels way too small." Measured over the whole world through a day (`Probe.Climate`, a place every 4 degrees, eight hours),
+against what weather observers record of Earth (Warren, Eastman and Hahn, "Clouds: climatology", 2014, table 3: the
+average share of the sky each kind covers, over the years):
+
+| | Earth's sea | Earth's land | Kerbin's sea, before | Kerbin's land, before | Kerbin's sea, now | Kerbin's land, now |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| under cloud | 69 % | 54 % | 15 % | 15 % | 54 % | 36 % |
+| clear sky (how often) | 3 % | 22 % | 54 % | 56 % | 0 % | 12 % |
+| stratus and fog | 14 | 6 | 1.1 | 2.2 | 8.8 | 2.8 |
+| stratocumulus | 22 | 12 | 1.0 | 0.8 | 17.9 | 10.5 |
+| cumulus | 13 | 5 | 1.8 | 3.6 | 14.3 | 5.5 |
+| cumulonimbus | 6 | 4 | 0.1 | 0.2 | 0.6 | 0.3 |
+| altocumulus and altostratus | 24 | 21 | 3.3 | 2.6 | 10.7 | 9.1 |
+| cirrus | 12 | 22 | 11.5 | 9.6 | 13.2 | 20.6 |
+
+The heights were right already (the game's own air: Kerbin cools 10 K a kilometre up to 8-9 km, and storms' tops of 11 km
+are its own; `Probe.Air`). What was small was how often there was cloud and how deep it was: a sky with no wet system over it
+was clear but for the sun's heaps, and the usual heap was 450 m deep. Now (`Model.Usual`, `Dapple`) the lowest air's
+stability (`Base.Stab`: sinking air over the subtropics and in cold air caps it, the equator's rain belt rises) decides the
+sea's low cloud: the trade winds' heaps a kilometre or two deep under their lid, heaps under a breaking sheet, decks of
+stratocumulus thickest before dawn, low grey stratus over cool seas; over land the sun's heaps by day, their tops spreading
+into pads by evening, a sheet at night where the air is damp, nothing over dry land under a strong lid. Altocumulus comes in
+patches; cirrus more over land and the rain belt. Bases now match the observers' (sea / land: stratus 428 / 531 m,
+stratocumulus 608 / 860, cumulus 726 / 1207, against 400 / 500, 600 / 1000, 600 / 1100).
+
+Left lower than Earth's on purpose: storms and rain cloud (the bad weather setting's default is mostly fair), and
+altocumulus (some 10 %, not 18 %, while the shader draws its elements as small shaded puffs: a sky full of them read as tiny).
+Spread evenly, more cloud made the planet a grey fleece from orbit: it is gathered into regions (decks bright and closed,
+heaps sparse where the air has sunk dry), as Earth's is into systems with the blue sea between.
+
+**2026-10-19: where it lies.** The owner, 00:14: "The cloud coverage over the whole world is too even and evenly spaced
+out ... They should generate in the spots they do and in the clumps they do." From NASA's EPIC views of the whole Earth
+(`docs/cloud-cover-plan.md`) the weather now lays its cover out as Earth's lies: the storms of the middle latitudes as commas
+with their shields and fronts (a quarter of the Earth's size on Kerbin, which turns four times as fast); the equator's storms
+in clusters along a wandering line; decks of stratocumulus only in some regions of the stable band, off the west coasts,
+closed cells by the coast thinning to open cells and heaps out to sea; the lowest air's lid in regions of a few hundred
+kilometres, scaled to the world; a broken sky's heaps gathered into clumps of about 45 km and fields of about 180 km with
+clear sky between, a region keeping nearly its cover; radiation fog in patches. Seen from 200, 600 and 1500 km over the space
+centre against the cover before it: even popcorn everywhere before; clumpy fields with clear sea and land between, and the
+storms' masses, after. How the weather does it is in [How it works](How-it-works), how the clouds draw it from afar (the
+banks gathered, an overcast whole, decks in cells) in [Clouds](Clouds).
+
 ## Sources
 
 * World Meteorological Organization, [International Cloud Atlas](https://cloudatlas.wmo.int/): the
@@ -295,6 +347,9 @@ layers, and wisps from a pattern ([Rework](Rework)).
   stratocumulus forms](https://cloudatlas.wmo.int/en/stratocumulus-may-form.html).
 * R. Wood, "Stratocumulus clouds", *Monthly Weather Review* 140 (2012): [the review](https://atmos.washington.edu/~robwood/papers/reviews/sc_review_revised_single.pdf);
   its cover figures as quoted in [Atmos. Chem. Phys. 22, 12241 (2022)](https://acp.copernicus.org/articles/22/12241/2022/acp-22-12241-2022.html).
+* S. Warren, R. Eastman and C. Hahn, "Clouds: Climatology", Encyclopedia of Atmospheric Sciences, 2nd edition (2014):
+  [the chapter](https://atmos.uw.edu/~sgw/PAPERS/2014_cloud_encyclopedia.pdf), its table 3 (each kind's average amount and
+  base over land and ocean).
 * University of Washington, [Climatic Atlas of Clouds Over Land and Ocean](https://atmos.washington.edu/CloudMap/introduction.html)
   (Warren, Hahn and others: how often each kind is seen, from fifty years of observers' reports).
 * American Meteorological Society, Glossary of Meteorology: [altocumulus](https://glossary.ametsoc.org/wiki/Altocumulus).

@@ -349,3 +349,54 @@ ways, as its notes asked (pictures in `~/.ksp-ai-bridge/pictures/sky/axes/`):
   not go by latitude and longitude, and that load happened to stand turned 2.9 degrees.)
 
 Still so: a flash's light on the cloud is faint in a picture taken a third of a second after it; the channel is thin.
+
+## 2026-10-19: the dark bands on the ground from 15-46 km (not seen again)
+
+Reported on 2026-10-17: in about half of the climbs after a load, long dark bands across the ground from the mountains on the
+horizon towards the camera, their edges the mountains' outline (EVE's screen-space shadow of the planet the suspect). Looked
+for in four climbs, each from a fresh load of the pad at midday in fair weather, the test rocket sent straight up and the
+ground photographed from 3 km behind and above it at 15, 25 and 35 km: two looking east over the sea, two looking west to the
+mountains; at 25 km each time also with EVE's planet light pass hidden. No dark band in any of them, with that pass or
+without. Not reproduced: if it is seen again, a recording of it (where, when, the time of day) is what is wanted.
+
+## 2026-10-18 and 19: lying and drifting snow
+
+On the pad at midday with the snow held at 12 cm and at 2 cm, looking at the pad, to the west over the land, and close;
+then by night. The first look found the snow clipped flat white in the sun, thin snow salted over the grass as white
+specks, all of it sepia by night (every light taken for a lamp's) and a green strip across the ground where the near camera
+hands over to the far one. Mended and looked at again: at 12 cm the land white to the far hills with the buildings, the
+pad's slopes and the cliffs standing dark; at 2 cm white patches with the grass between, thicker in the hollows; by night
+white where the floodlights reach and dim blue-grey beyond; no strip (each pixel's reason for having no snow drawn in
+colours: sea, too steep, too thin, a craft, beyond the reach). Working out a place's past (three days, eight heights) took
+at most 3.4 ms in a frame. Drifting snow at 0.9 of its strength: drawn in red, its tufts skim the ground along the wind
+round the camera; in white, over white snow, they are not to be told apart in a still picture.
+
+Judged in motion on 2026-10-19 (filmed at the pad, the snow held at 12 cm, the drift at 0.9, 12 m/s at 10 m): drawn at most a
+fifth opaque in one flat shade a little greyer than the snow, the tufts changed a sunlit pixel of lying snow by two to four
+parts in a hundred and could not be seen, not even in the differences between frames. Made denser along each streamer's
+middle, greyer in their depths and drawn out along the wind (How it works), they showed from beside the pad and across the
+field as a streaky veil streaming low over the snow, and off the pad's top in wisps against the sky. Film
+`dist/progress/drifting-snow-in-motion-2026-10-19.mp4` (in the workspace, not in the mod); not yet seen by the owner.
+
+## 2026-10-17 to 20: what 0.5.0 brings, looked at on the Mac
+
+On the development build, at the test save's pad unless said, with the weather or the clouds' stand-in sky held; each change
+before and after in one held scene, the game restarted between where a shader changed. What each showed is written under
+the change itself:
+
+* **The clouds** ([Clouds](Clouds), "0.5.0"): from the ground, from the side, from 1.5 to 8 km above the tops and from 200 to
+  1500 km; the twitch with 36 pictures of a held storm half a second apart; the hurricane from 200 km straight down and from
+  400 km at 60 degrees; the shadows' tint and shape with the tint held off and on in one scene; Scatterer's flare looking at a
+  late-afternoon sun under a deck and through fair heaps; EVE's puffs after a return from 200 km and after the map view.
+* **The new cover** ([How it works](How-it-works)): from 200, 600 and 1500 km over the space centre at midday, against the
+  cover before it, and the world's map of it.
+* **The sounds on a craft**: the test rocket let fall from 12 km and recorded as it sped from 220 to 330 m/s.
+* **Dust devils**: on Duna with their chance held up, two columns of the ground's dust with their shadows, 12 m across. Their
+  dust rose only some 40 m of the 255 to 273 m asked, its puffs dying first: mended in Volumetric Explosions (0.8.0), not yet
+  seen again here.
+* **Time warp, the map view**: in orbit under warp and at the pad in the map view, with the development tracer (How it works,
+  "What it costs").
+
+Not looked at: any of it on Windows; EVE's puffs on Direct3D 11 (drawn there from a command buffer); Scatterer's flare on
+Direct3D.
+

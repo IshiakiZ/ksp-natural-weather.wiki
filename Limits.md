@@ -29,7 +29,11 @@
   to see), and beyond them Natural Light greys the distance by the weather where the camera is; the grey curtains
   under a storm some way off are the clouds' to draw. A drop is a faint streak added to the picture in the game's
   own particle shader, as bright as the light in front of the camera: not a refraction of what is behind it.
-* **No lying snow, no wet ground, no puddles, no drops on windows**: each wants a shader of its own.
+* **Lying snow on the Mac only** for now: its shader for Windows is built on the PC (until it is, Windows logs "lying
+  snow: not drawn" and shows none). Lying snow is not seen from orbit, where the planet is the game's own far picture,
+  and nothing of it is worked out there. **Drifting snow** is drawn only with the camera within 60 m of the ground; judged
+  in motion on 2026-10-19 and made to show (its tufts denser along each streamer's middle, greyer in their depths, drawn
+  out along the wind): a streaky veil streaming low over the snow, not yet seen by the owner.
 * **Lightning within a cloud** lights the scene and is heard, but its channel is not drawn (the cloud hides it);
   our clouds light themselves by it (by the code; until a mend in 0.2.2 that light was put at the wrong longitude,
   and the mend has not been looked at: next but one). On film, before that mend,
@@ -49,11 +53,14 @@
   fog, snow and a storm held at the launch pad, and the clouds on OpenGL too (see [Clouds](Clouds)); then its
   sounds (recorded where the game's sound leaves it and measured, not listened to), lightning at night, a real
   city's weather, the wind carrying a craft in flight, and Duna's dust storm (see
-  [What was tested](What-was-tested)). Not run on Linux.
+  [What was tested](What-was-tested)); on 2026-10-18 the mods as they stood that morning, three skies over the pad
+  alike on Direct3D 11 and OpenGL. What 0.5.0 brought after that (the new cover, the clouds' newer look from afar and from
+  above, lying and drifting snow, the sounds on a craft, EVE's puffs, Scatterer's flare) has been run on the Mac only.
+  Not run on Linux.
 * **A held "Windy" day** brings the wind aloft down to the ground and makes the day's wind 2.6 times as strong; on a
   calm day that is still not much (2.8 m/s at 10 m at the pad on Windows, with 5 m/s at a kilometre).
-* **Duna's dust devils, Eve's virga and Jool's lightning deep in its bands** are in the weather's numbers but not
-  drawn yet.
+* **Eve's virga and Jool's lightning deep in its bands** are in the weather's numbers but not drawn yet. (Duna's dust
+  devils are drawn since 0.5.0, by Volumetric Explosions 0.8.0 or later; without it there are none.)
 * **Jool has no clouds of the mod's own** (since 0.2.2), nor any world with no ground under its air: it keeps the look
   the game and EVE give it. Its weather is its winds (in bands), its rough air and its lightning, which there is all
   within the cloud: the scene flashes, no channel is drawn. (Until 0.2.2 the weather's deck was drawn there as a flat
@@ -75,3 +82,11 @@
 * **On a world much larger than the game's own** (a planet pack's, more than about 1,400 km in radius) the clouds' map
   is still asked of the weather place by place: seconds of a thread at the start of each flight, with no clouds until
   it is done. Kerbin's takes a third of a second.
+* **Scatterer's sun flare goes behind these clouds** (since 0.5.0: they hand Scatterer how much of the sun shows through
+  them, where it is in the picture, which every pass of its flare is dimmed by), but on OpenGL not behind a cloud within
+  the near camera's 400 m, and on Direct3D it has not been looked at (whether the flare is dimmed by the cloud on the sun
+  and not by one mirrored top to bottom). Without Scatterer there is no flare to hide.
+* **EVE's clouds are hidden where these are drawn** (as installed): its flat layer, its puffs (found by their holder's
+  name every frame and made inactive whole, since 0.5.0) and its cloud shadows, from the first frame on a world. EVE's
+  city lights stay. Hiding them is a setting: with it off EVE's are drawn as well as these, two skies of cloud; with
+  these clouds off, EVE's alone, as without this mod.

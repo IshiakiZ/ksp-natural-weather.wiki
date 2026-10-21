@@ -5,7 +5,8 @@ doing", not EVE's. The bar is the user's for every effect: realistic, like the V
 detailed), not smooth glowing shapes ("cartoony").
 
 This page is the research behind them (brief, with sources) and how they are made. What was looked at in the game and
-what it costs is at the end.
+what it costs is at the end, and after it what 0.5.0 changed (the latest: some of the bullets of "What was made" are
+older than it, and say where it changed them).
 
 ## How shipped games draw clouds in real time
 
@@ -171,7 +172,8 @@ Natural Weather's clouds (`src/NaturalWeather/Clouds*.cs`; shaders `tools/shader
   *Seen in those OpenGL films and not looked into:* a dark band right across the ground where the near camera's
   stretch ends (some 400 m from the camera), darkest at its far edge and fading towards the camera; both walks were
   on ("near and far", showers near, the sheet at 0 m). Not there on Direct3D in the same film, with its one camera.
-* **Cost kept down**: each walk is drawn at half the picture's size (a third for "lower"), with its steps begun at a
+* **Cost kept down**: each walk is drawn at half the picture's size (a third for "lower"; since 0.5.0 the far walk at a
+  quarter, below), with its steps begun at a
   different place each frame (each pixel's own, moved on by the golden ratio), and taken together with earlier frames
   (where each cloud was last frame is worked out from how far off it is; what is kept is held within this frame's
   neighbours, so nothing lingers); each step a hundredth of its distance from the camera (on the lower setting, with 56
@@ -185,14 +187,18 @@ Natural Weather's clouds (`src/NaturalWeather/Clouds*.cs`; shaders `tools/shader
   and once the cloud has hidden everything behind it.
 * **Shadows**: a square of ground round the camera (50 km from the ground, more from high up) gets, for each of 512 by
   512 points, how much cloud lies towards the sun and between what heights. The sun itself is dimmed by the cloud above
-  the craft (read back from that square at the start of each frame, eased over a second or so), so the craft and all
+  the craft (read back from that square, eased over a second or so: without the game waiting for the graphics card where
+  it can be, through Keystone's read-back, the answer a few frames late; read at once, every fourth frame, it held the
+  main thread up by 7 to 8 ms a frame on the whole on the Mac, 35 ms at worst), so the craft and all
   round it are in the cloud's shade as a whole and its own shadows fade; then every pixel both cameras have drawn is
   put right for the cloud above its own place, darker or lighter than that, by the sun's share of the light on its face
   (none for a face turned from the sun). It is laid on straight after the solid things are drawn: Scatterer copies the
   picture after that and lays its haze on from the copy, which wiped a shadow laid on later out; its sea, drawn after the
-  copy, takes no cloud shadow so.
+  copy, takes no cloud shadow so. Since 0.5.0 the shadows are made from the drawn heaps' own detail, in each heap's own
+  shape from above, and lit by the sky's blue (below).
 * **EVE**: on a world where these clouds are drawn, EVE's cloud layer, its puffs and its cloud shadows are hidden (told
-  not to draw, never destroyed; shown again when ours are off). With Scatterer installed EVE's shaders are named
+  not to draw, or for the puffs their holder made inactive; never destroyed; since 0.5.0 from the first frame on a world,
+  and shown again only when ours are off for a lasting reason: below). With Scatterer installed EVE's shaders are named
   `Scatterer-EVE/Cloud`, `Scatterer-EVE/GeometryCloudVolumeParticle` and `Scatterer-EVE/ScreenSpaceCloudShadow`. Its city
   lights stay.
 * **Windows**: the shaders are the mod's own. For Direct3D the same shaders are turned into HLSL
@@ -500,3 +506,236 @@ the game and what only in the lab is said for each.
   seen, the same sky twice is to be had only within one flight: a new build published into the running game (`tools/dev/reload.sh`) loads a newly packed shader and leaves
   the scene as it stands. The two settings side by side were taken so; the old and the new shader's far heaps were not.
 
+## 0.5.0: what changed since 0.4.0 (2026-10-17 to 20)
+
+Each change was made in the rendering research's lab or here, looked at in the game on the Mac where it says so, and packed
+for the game's OpenGL. Their Direct3D shaders are to be built on the Windows PC before the release; of all this, only the
+first of them (the middle sky's rafts, the fog seen from over it and the haloes, all of 2026-10-17) have run on Windows, on
+2026-10-18 ([the long description](The-long-description)). The weather's side (the usual sky, the storms of the middle
+latitudes, where the cover gathers) is in [How it works](How-it-works); the ten days' work in order is in the commits.
+
+### 2026-10-18: the twitch mended
+
+The owner saw the clouds "twitch a lot ... spasming", on the Mac and on Windows, from the ground and from orbit. Two causes,
+both found by measuring:
+
+* **The shell's floor and top moved every step of every line of sight.** Each pixel's walk through the cloud began where its
+  line entered the shell, and its steps, its weather readings (every 1200 m) and its strides through clear air were all
+  laid out from that point. The shell's floor and top (the lowest base and highest top within sight, stretched to the
+  storms and to a cyclone) change every few seconds as the weather's map is made again, every second near storms, every
+  physics step near a cyclone: each change moved everything along every line, and the whole picture jumped (in the
+  rendering research's lab, a few per cent of the picture by more than 8 of 255 for tens of metres; even one metre
+  showed). Now the steps, the readings and the strides lie on grids fixed by the distance from the camera, so a moved floor
+  or top only adds or takes away steps at the ends of each line, and the lengths that follow the shell's thickness (the
+  farthest steps, the distance run inside it from above, the sun's shadow map) follow a copy of the shell eased over about
+  three seconds (`_CloudShellEased`). Found, mended and measured in the lab by the rendering research
+  (`research/rendering/experiments/cloud-twitch.md`): the jumps to 0.00-0.02 % of the picture, the clouds as close to a fine
+  walk's as before or closer, the same cost.
+* **The storms were drawn once a second.** The storms near the camera were asked of the weather every second and drawn as
+  asked, so every tower stood still for a second and then jumped by its drift and its growth. Each is now asked for now and
+  one step on, and drawn between the two, frame by frame.
+
+**Measured in the game** (a storm at the launch pad, the camera still, the clouds' own noise held still, 36 pictures half a
+second apart): before, every other pair of pictures differed by 2 to 5 % of the picture (more than 8 of 255) and the pairs
+between by nothing: the towers jumping once a second. After, every pair differs alike (2.5 to 3.5 %), the towers drifting and
+growing smoothly. In cloudy weather, with the weather's map made again in the middle of the pictures, nothing jumped
+(0.1 to 0.6 % between pictures, the slight boil of the clouds' taking-together). Seen from the pad and from 4 km, the
+clouds look as they did. The Direct3D copy of the shader is to be built again on the PC.
+
+### 2026-10-18: cheaper copies of the walk for the sky as it is
+
+Every feature of the walk's shader costs the card even where it does not run (a cyclone's eye, a tornado, storm cells,
+lightning, a squall line's shelf). So the shader is now also packed twice more from the same text with those values made
+constants of nought, so that the compiler leaves their code out: a copy for storms (no cyclone, no tornado) and one for calm
+skies (none of them). Each frame the walk is drawn by the copy the sky allows: the whole shader only with a cyclone or a
+tornado near. Each copy is drawn once into a picture of one pixel when the clouds are first drawn, so that the first storm in
+sight does not hold the game up while OpenGL makes its copy ready. Found and measured by the rendering research
+(`research/rendering/experiments/cloud-shader-variants.md`: the walk 30-46 % cheaper in its lab). **In the game** (fair weather
+with heaps, the launch pad): the frame 25.5-25.7 ms with the whole shader, 22.3-22.6 ms with the calm copy, and the pictures
+the same (the whole shader and the copy differ by no more than the whole shader does from itself six seconds later, the scene's
+own movement: 1 % of the pixels by more than 8 of 255; the storm's copy the same). The copies' Direct3D versions are built on
+the PC with the rest.
+
+### 2026-10-18 evening: ready at the main menu, the shade where the camera is, the far camera's passes
+
+* **The shaders made ready at the main menu.** OpenGL on a Mac compiles and links a program the first time something is drawn
+  with it (the rendering research's lab: about 80 ms for the walk natively and 145 ms under Rosetta), and there are five: the
+  walk's three copies, the laying and the shadow. Drawn the first time in the first cloudy frame of a game's first flight, they
+  held it up for up to half a second (a fresh copy of the mod showed 228 ms in the frame's start and 319 ms in a camera's
+  drawing at worst). Now each is drawn once into a picture of one pixel at the first main menu, 514 ms there, and kept for the
+  whole game.
+* **The scene's shade from where the camera is.** The clouds dim the sun for the whole scene by the cloud above the craft. With
+  the camera far from the craft, as Photo Studio's and Cinema Camera's views can be, that is not where the light is seen: from
+  6 km over a rocket standing in a cloud's shade, all the ground and sea below were drawn in the rocket's shade. Now the shade
+  is read under the camera while it is more than 1.5 km from the craft (and the craft's again within 1 km; the dimming eases
+  over either way).
+* **The far camera's passes before its own picture.** Its maps (the low clouds' map, the heaps' map, the shadow's strip, the
+  light field's band) and the walk are drawn once the camera's depth picture is made and before it begins its own picture,
+  instead of twice in the middle of it, which put the whole picture away and took it up again round each: at the launch pad
+  the frame is bound by the render thread, and much of that went in beginning such passes (the rendering research's patch).
+
+### The middle sky and the low layer
+
+* **Pads in rafts and cells** (2026-10-17): altocumulus and stratocumulus gather into rafts and are drawn as the cells of
+  the air's churning, not round puffs on a lattice; the low layer's cells lie on the heaps' map; a thin layer is lit in three
+  steps.
+* **Stratocumulus as much as its weather says**: a deck the weather gave 0.9 of the sky drew 35 % of it; now 77 %, a deck
+  with gaps, not puffs.
+* **No pillars, no whiskers.** Outside a pad's outline its profile was the distance to the outline alone, the same at every
+  height, so each pad's soft edge stood up as a sleeve of thin cloud through the whole layer: pillars of 1.75 km hanging from
+  middle cloud in a deep mixed layer, whiskers of 340 to 710 m round ordinary cloudlets. Now the smaller of the outline's and
+  the height's distances, and pads keep their own low lid (190 m in the middle layer, 560 m in the low) whatever share of the
+  layer is sheet.
+* **Altocumulus soft**: cloudlets as thin as they are, frayed at their margins, with a grey middle, not hard white pebbles.
+* **Thin cloudlets in wisps with holes.** The thinnest pads, a little over 100 m, lay almost wholly inside the density's
+  90 m rise from the base, so they were evenly see-through with their cell's crisp outline ("cellophane"); through their
+  lowest 160 m they now go in wisps and holes by the lumps' own pattern, nothing more read: a thin cloudlet patchy all
+  through, a thick one's underside mottled (in the lab the noon cover 32.7 % to 30.2 %). Seen in the game at noon and towards
+  a low sun: thin cloudlets in wisps with sky through them.
+* **Altocumulus in soft loose rows** over large regions (undulatus), not even popcorn: the cells drawn out by two fifths along
+  the rows, thinning and fraying into lanes of sky that part and join (the softer of two versions, after the owner's "the
+  strips are too hard edged" of the first). Seen in the game against the same held sky, from the ground at noon, from the
+  side, from 6 km down and toward the evening sun: frayed cloudlets in loose rows where they were round and even.
+* **One level base under a bank**: seen from below, a bank no longer has a lens of nested arcs under it.
+* **Fog seen from well over it** (2026-10-17) is drawn by the clouds: banks of it on the sea from the air; nothing changes in
+  it or near it. Sheets' holes from afar follow the noise, not the map's dots.
+
+### Seen from above
+
+* **Heaps as heaps from above.** From 4 km the far field drew slabs with square-cornered holes. Heaps from above now keep the
+  near shapes to a pixel of 20-26 m, with one choice of near or far for each place (so the walk's light and the shadow map no
+  longer take the far field), a morph at the hand-over, far heaps as domes and the far field's gaps capped to the near
+  shapes'. Then they are drawn as heaps out to where the far field takes them over as it does from below, and their edge is
+  looked for to 40 km from every height: from 1.5 to 2.5 km above the tops the middle distance was flat sheets and gaps, and
+  past 15 km the banks' tops stood as upright cards facing the camera; now rounded heaps with their shade. Its cost in the lab
+  at 1280 x 720: the walk 29 % dearer 2.5 km above the tops, 21 % at 1.5 km, 3 % at 10 km, nothing from the ground.
+* **The look from above eased in.** Seven things are drawn otherwise from above all the clouds (the far field's choice, the
+  sheets' fade, the heaps' map's distance, the lumps' reach, the walk's distance, its shade on the ground, the shadow pass);
+  they changed at one step 500 m over the shell's top, and now over 100 m to 1.1 km above it, the cloud shade on the ground
+  (and on Natural Ocean's sea) with them. Climbed in the game from 1.6 to 5 km over fair heaps: 3 to 6 grey levels between
+  pictures 100 m apart through the band, no step.
+* **No shimmer under a climbing rocket.** From above the tops the heaps' map was laid at four times the camera's height every
+  frame, so its dots moved over the heaps in every frame of a climb (in the lab, from 13.5 km, a few hundred pixels at the
+  heaps' edges changed by up to 83 of 255 a frame). Now its width is 51.2 km times a power of two (halved again only a tenth
+  below where the half would do): steady between doublings, one change at each.
+* **Seams.** The ground's shade from above began its four steps at the shell's floor (0 m with sea fog in sight), so a heap a
+  few hundred metres deep got one reading or none, and its shadow on the sea from 6 km was dotted: now from 50 m under the
+  low layer's base, solid. The light field's near part changed with distance (a step in shade at 4 km): now the same at any
+  distance. Inside a bank a heap's base, age and size switched to the bank's at one distance, a ledge tens of metres high
+  (from the pad, a thin bright arc along a near heap's underside): blended across the join. Seen at the pad: the arc gone, the
+  shadows on the sea from 6 km solid.
+* **No dark checker over an overcast.** Straight down from 3 and 6 km the light field's 75 m cells showed as a crosshatch in
+  the shade between the lumps; its far readings towards the sun are 16 now, not 8 (about 0.07 ms a frame). Seen in one held
+  scene with 8 and 16 in turn: the crosshatch gone, a trace at one edge from 6 km.
+
+### From afar and from orbit
+
+* **In the land's own air, heaps to the horizon.** Where Scatterer has a config for the world the clouds fade by its air (2.6
+  times Earth's scattering over 3.84 km, with its haze), as the ground and the sky do: far clouds no longer stand out clearer
+  than the land at their distance. Heaps thin out from 100 km and are gone at 130, not at 15 and 26: at cloud height the far
+  layer had been a smooth grey tube along the horizon (the owner's grey band); now heaps to the horizon.
+* **No grey fleece over the world.** The far field's cloud was softened by a pixel's width through its own thickness, so
+  clumps a few hundred metres thick never came to full density from far off and their thinner parts lay as a grey veil over
+  most of the world; and the heaps' field was cut at the general level, four fifths of the world cloud at a cover of 0.3.
+  Now it is softened by the pixel only across a clump's outline (through it over 40 m), and heaps are cut at their own
+  level, matched to what the near shapes cover seen straight down (in the lab from 250 km: 23 and 43 % of the picture at
+  covers 0.3 and 0.6, the near shapes 24 and 42, before 53 and 71; the walk 13-17 % cheaper from orbit). In the game from
+  250 and 600 km: distinct clumps on dark sea where there was a pale fleece.
+* **Sunlit tops without false shade.** The light field's 300 m and 1.2 km cells put grey blotches on sunlit tops, and from
+  orbit dark speckles over the sunlit middle: the walk now takes the first 182 m towards the sun itself (739 m where the cells
+  are 1.2 km) and the field the rest (in the lab, 4.5 km over heaps, 2.24 to 1.24 of 255 off the true light, the walk 14 %
+  dearer; from the ground at the horizon 1.21 to 0.76, 25 % dearer). The field is left out of the far field where its cells
+  are 1.2 km (a straight line across a hurricane), and is neither made nor read with the camera more than 15 km over the
+  clouds' tops (made afresh below 12 km): from 200 km the frame is as with it off, where it cost 0.8 ms. The edge is searched
+  for from above at any distance: a hurricane's sunward towers white from orbit, no speckle off heaps.
+* **The banks gathered.** From orbit every fleck was a bank, and the banks' own pattern has one size, 3-8 km, spread evenly.
+  Two larger patterns, about 15 and 80 km, now lie over it, with more weight the larger, spread back to the banks' own spread
+  so that as much of the sky is bank as before (in the lab from 250 km: 43.7 % of the picture against 43.6 at a cover of
+  0.3, 68.9 against 69.5 at 0.6). The near shapes and the far field read the banks by one function, so they stay put coming
+  down through the air. Seen in the game from 200 km: heaps gathered into fields of several sizes with clearer stretches
+  between; coming down from 50 to 20 km the masses keep their places, and from 20 to 8 km the banks and heaps stand still.
+* **An overcast whole, decks in cells.** At a cover of 1 every kind had holes from 80 km (heaps an eighth of the sky, a deck
+  a third under its cells' thin rims). From a cover of 0.8 to 0.98 no room is cleared now for lone heaps, the cover's level
+  is lowered by up to 0.3 and the cells' rims are kept at 0.4-0.6 of their middles; decks seen from high up (a pixel wider than
+  30-120 m) lie in closed cells of about 16 and 8 km. Seen in the game from 200, 80 and 20 km: an overcast whole with faint
+  mottling, its only holes where the mountains west of the space centre stand through the stratus; a stratocumulus deck in
+  cells with small gaps in groups, lumpy cells from 20 km.
+* **Hurricanes from orbit.** The storms' shapes are read at the walk's own pixel (the outer towers white and lumpy, not grey
+  pebbles). The canopy, a round plate with the bands' storms round it like pebbles, is drawn out along its two bands as
+  combed arms of ice, ending by 13 radii; under the arms the bands' own storms, towering to 6 km and nearly closed along a
+  band's middle, make lumpy lines of storm. No grey ring round the eye: the core's top, where it stands through the canopy
+  (the brightest cloud in photographs), was lit through a haze of dense cloud a kilometre above it; the storms now soften by
+  no wider a pixel than the walk's own. Seen in the game from 200 km straight down and from 400 km at 60 degrees.
+* **Sharp where the picture hardly moves.** With the walk at a quarter of the picture's size each kept pixel's own line comes
+  round once in sixteen frames, and in the fifteen between each took an eighteenth of the enlarged picture, which blurred more
+  than half of the pixel's own reading away. Where the picture moves less than 0.03 of a pixel a frame that share is now
+  0.02, rising back by 0.4. Seen in the game from 200 km over fair heaps: their edges crisp where they were soft; a still
+  camera at the pad the same; turning slowly round the pad, no smearing.
+
+### Light and shadow
+
+* **The light field, and a walk at a quarter size.** The light towards the sun is read from a field of cells (75 m at its
+  finest, three levels, 32 heights; a 64th of it made each frame) in place of the walk's other steps towards the sun, its far
+  looks and the shadow's second map: truer light (heaps' undersides shaded as the clouds' own rule gives them, where the steps
+  left them a flat pale) and a cheaper walk. The far walk is drawn at a quarter of the picture's size on the "lower" and
+  "middle" detail (a half on "higher"), its dots taken in turn over sixteen frames. Measured at the pad, the same weather and
+  hour: the frame 18.8 ms as the weather came (25.0 before), 20.0 in fair weather (23.3), 21.8 cloudy (25.1). Seen: a cloudy
+  sky's deck grey and lumpy from below, fair heaps with shaded bellies, heaps from 6 km rounded where they were flat floes.
+* **Shadows from the drawn heaps**: the shadows on the ground are made from the drawn heaps' own detail and lumps (an eighth
+  of the map a frame). From above the clouds the shade on a sea is laid on its surface (it was laid on the seabed seen through
+  the water, off its cloud by the water's depth), and on the sun's share of the sea's light only.
+* **Lit by the sky.** A cloud's shadow is lit by the blue sky: a cool grey-blue shade, not the sunlit colour darkened. From
+  below (with the game's own dimming under a cloud undone by the grey share; by each colour's own share, sunlit grass seen while
+  the craft stood in shade turned mustard yellow): a near shadow 142, 161, 103 of 255 without, 120, 148, 104 with; sunlit grass
+  the same. From above (the walk writes how much it takes from the land's light, and the shadows' pass shares that out by
+  colour): a shadow on land from 8 km straight down 0.594 / 0.591 / 0.577 of the sunlit land's red, green and blue without,
+  0.569 / 0.593 / 0.593 with. Subtle, in the way the lab gave.
+* **Each heap's own shape, from above.** The shade from above read the clouds 4 times along the sun's line through the layer,
+  about 700 m apart, without the heaps' fine lumps: each shadow was a smooth dark oval with a grainy rim. Now 12 readings with
+  the lumps within 20 km of the camera, back to 4 by 60 km (the research's timing at 2560 x 1440: 0.3 to 0.6 ms more from 4 to
+  20 km; from orbit as before). Seen in the game from 8 km straight down and from 5 km at 45 degrees at midday: each shadow
+  the heap's own shape, with its cloudlets' shadows beside it.
+* **Haloes** (2026-10-17): the upper and lower tangent arcs from level columns of ice, worked out for each place (spread into
+  wings with the sun low, drawn round the ring as the circumscribed halo with it high; red towards the sun, as the ring is),
+  the sun pillar under a low sun, and the moon's ring by night, the brightest moon lighting a veil of ice.
+
+### Steady
+
+* **Two skies, one each frame.** In held views with the camera exactly still, four in seven alternated every frame between
+  two different skies: the noise's drift along the planet's axis, a rounding error of a hair under nought, came to exactly the
+  noise's repeat (1863 km) and to nought the next frame, by turns, and the noise repeats at that length but the banks', the
+  cloudlets' and the heaps' patterns do not. Its sign went with the wind and the camera, so any command that changed either
+  could start or stop it (the owner: "the clouds twitch a lot when the chats are loading up commands"). The wrap never gives
+  the length itself now.
+* **The weather's map never made coarse** when the computer is busy ([How it works](How-it-works), "What it costs"): a
+  coarse map moved the clouds in sight by half a dot, some 7 km, seen as a jump.
+* **The kept picture's history** is read with a Catmull-Rom curve (five readings) in place of a bilinear one: the same with the
+  camera still, 2-5 % nearer the truth turning at 90 degrees a second (the lab).
+* **With Keystone 0.9.0's far motion** the clouds hand over their picture and distances each frame, so the smoothing between
+  frames (TUFX's temporal antialiasing) moves their history by their own motion: on a fast climb it was fetched from the wrong
+  place. Without that Keystone the clouds go on as before.
+
+### Beside EVE and Scatterer
+
+* **EVE's puffs hidden every frame, and whole.** EVE makes its puffs anew (a holder named "CloudsVolume" under the world) each
+  time its sphere comes back on: a scene's start, the camera back near the world, the map view left. The search of every
+  renderer had backed off to two minutes, so puffs made just after a search showed (a soft cream cluster with no base over the
+  pad, back from 200 km, for 20 s and more); and on Direct3D 11 EVE draws its puffs itself from a command buffer, which the
+  search by shader name never found (from EVE's source; not seen on the PC). Now the world's own children are looked at every
+  frame for that holder (each child's name read once), and each one found is made inactive, whole. In the game, the pad
+  settled, straight back from 200 km, 20 s on and after the map view: the cream cluster in two of four looks before, in none
+  after. The search of every renderer runs now when the camera's height crosses a power of two of kilometres, and on its
+  clock: no longer every frame of a time warp in orbit (How it works, "What it costs").
+* **EVE's clouds hidden from the first frame** on a world, whether or not a cloud of ours is in sight, and kept hidden while
+  ours are off for a moment (no cloud within sight, the map getting ready after a load, no near camera): EVE's stock clouds
+  had stood in a sky this weather had clear, and clear weather after a load showed them until the first of ours came. They
+  come back only for lasting reasons: ours switched off, hiding EVE's switched off, no shader, another scene or world, the map
+  view. In the game: the pad, the evening sky, orbit under warp: EVE's clouds nowhere.
+* **Scatterer's sun flare behind the clouds.** Scatterer hides its flare (disc, glow, rays, ghosts) behind colliders, the depth
+  picture and the air, not behind these clouds: the sun shone out of the middle of a dark heap. Every pass of its flare
+  multiplies by the alpha of a global texture, `scattererReconstructedCloud`, at the sun's place on the screen, which Scatterer
+  leaves white for a cloud mod to hand over: the far pass now hands over its kept picture there each frame, its alpha how much
+  shows through, and white again when the clouds are off. Seen in the game late in the afternoon at the pad, looking at the
+  sun: under a stratocumulus deck the disc and its flare ring shone through before and are gone after; through fair heaps the
+  low sun's glow shows where the sun is in sight below them, as before. Not covered on OpenGL: a cloud within the near camera's
+  400 m. Not looked at on Direct3D.
