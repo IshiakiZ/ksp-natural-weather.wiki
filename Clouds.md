@@ -195,7 +195,12 @@ Natural Weather's clouds (`src/NaturalWeather/Clouds*.cs`; shaders `tools/shader
   (none for a face turned from the sun). It is laid on straight after the solid things are drawn: Scatterer copies the
   picture after that and lays its haze on from the copy, which wiped a shadow laid on later out; its sea, drawn after the
   copy, takes no cloud shadow so. Since 0.5.0 the shadows are made from the drawn heaps' own detail, in each heap's own
-  shape from above, and lit by the sky's blue (below).
+  shape from above, and lit by the sky's blue (below). Until 0.5.1 the near camera's ground (within 400 m of the camera)
+  was put right only when the camera was within 450 m of the clouds, where that camera draws clouds of its own: under a
+  heap the near ground stayed in the craft's shade all over while the far ground beyond came back into the sun, a hard
+  straight line across the picture where the two cameras meet; a heap's shadow within 400 m was not laid at all, nor wet
+  ground darkened there (in rain, the same line). Now
+  the shadow is laid on the near camera by itself there (about half a millisecond to a millisecond a frame on the Mac).
 * **EVE**: on a world where these clouds are drawn, EVE's cloud layer, its puffs and its cloud shadows are hidden (told
   not to draw, or for the puffs their holder made inactive; never destroyed; since 0.5.0 from the first frame on a world,
   and shown again only when ours are off for a lasting reason: below). With Scatterer installed EVE's shaders are named
