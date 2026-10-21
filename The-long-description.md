@@ -51,7 +51,10 @@ its 0.8.0) and the Harmony mod (wind on craft); without each, that one part does
   swept by its movement and by the air past the glass (since 0.5.0: in the lee of the camera's own body, with the wind
   behind it, they stay put), run down and dry. Under water the glass holds none, and coming out it is left a sheet of
   water that breaks into drops, more or fewer by how fast it came out (since 0.5.0); in orbit none land.
-* **Wet ground** where rain has fallen: darker and shining, water standing on level ground until it dries.
+* **Wet ground** where rain has fallen: darker and shining, water standing on level ground until it dries. (Until 0.5.2
+  the standing water was laid over everything see-through in front of wet ground, fire, smoke and flame among them: rows of
+  small flat mirrors through a fire burning on a wet pad. Now it is laid with the ground, and what stands in front of it is
+  drawn over it.)
 * **Lying snow** (0.5.0, a setting): where snow has fallen in the last three days and it has stayed cold enough, the
   ground is white until it thaws: in patches while it is thin, from a line on the hills and deeper higher up, blue in
   shade, lamp-lit by night; not on the sea or on craft. In a wind its fine snow **drifts** along the ground in streamers,
