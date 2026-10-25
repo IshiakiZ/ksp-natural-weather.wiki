@@ -256,6 +256,28 @@ What does not change: the navball's surface speed (it is speed over the ground),
   a sunny afternoon, under two thirds on a still night) and the gusts' size there, so the explosions must take no
   profile of their own off it. (Before 0.2.0 it was the 10 m wind at any height.)
 
+## Sound in the air (0.6.0)
+
+Two things the air does to the sound of craft passing the camera, worked out for every camera (Camera Tools gives its fly-bys
+both):
+
+* **Doppler.** A craft's own sounds (its engines' roar, its parts') are pitched by c / (c - v): v its speed towards the camera
+  through the air, c the speed of sound where the camera is. The pitch the game gives each sound is kept as its own (and noticed
+  when the game changes it, as it does with the throttle); Unity's own Doppler, from how each sound's transform moves, is held off
+  (the game's moving of the whole world makes it nonsense). Measured on a launch watched from beside the pad: x0.92 as the rocket
+  drew away at 32 m/s, x0.78 at 97, x0.63 at 203, x0.56 at 272. A camera that goes with the craft (the game's own, following it)
+  hears it unchanged; nothing is done in the map view.
+* **Sonic booms.** A craft faster than sound drags behind it a cone of shock at the angle whose sine is one over its Mach number;
+  where that cone sweeps over the camera (the camera behind the craft and within that angle of the line it leaves, having been
+  outside it), the boom: an N-wave, a sharp rise (tens of microseconds close by, smeared towards a millisecond over kilometres), a
+  fall through the ambient pressure to as far below it, a sharp rise back, the two shocks a "ba-boom" as far apart as the wave is
+  long (Whitham's far-field rule: longer for a longer craft, further off, and faster); as loud as the overpressure of the far field,
+  (M^2 - 1)^(1/8) L^(3/4) r^(-3/4), weaker in thin air; dulled with distance; the ground's echo a few milliseconds after it, and the
+  sky's rumble dying over a second. Tried with a craft that is not there passed by the camera (the development build's
+  Probe.Pass): Mach 1.8, 250 m over, heard 3.5 s on, 450 m from it, a wave of 55 ms; Mach 3.2, 2.5 km up, 8 km off, 198 ms and
+  duller. A camera going with the craft is inside its cone all along and hears none, as a pilot does; nor does one at the pad as
+  a rocket goes through the speed of sound above it (its cone opens behind it).
+
 ## Launch weather
 
 `Launch.cs`: go or no go for the pad the craft stands on (or the space centre's), by rules adapted from NASA's

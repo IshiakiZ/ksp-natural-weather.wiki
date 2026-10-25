@@ -32,6 +32,8 @@ centre), the launch go / no go with its rules and forecast, and the box for a ci
 | Thunder | 0.8 | how loud |
 | Rain's sound | 0.6 | how loud (since 0.5.0 louder the faster a craft goes through it; from the cockpit, the drumming on its shell) |
 | Wind's sound | 0.4 | how loud the wind is near the ground, in gusts; and (since 0.5.0) the air rushing past a craft in flight, as hard as it presses on it |
+| Doppler | on | (since 0.6.0) a passing craft's sounds come in higher and fall away lower, by how fast it comes and goes against the speed of sound; a camera going with the craft hears it unchanged |
+| Sonic booms | on | (since 0.6.0) where a craft faster than sound sweeps its cone of shock over the camera, the boom: its double crack, as loud as the craft is long against how far off it passes, dulled with distance; a camera going with the craft hears none |
 | Lying snow | on | (since 0.5.0) where snow has fallen in the last days and it has stayed cold enough, the ground lies white: in patches while it is thin, from a line on the hills and deeper higher up, until it thaws; and in a wind its fine snow drifts along the ground in streamers. Seen from the ground and the air, not from orbit. The white ground on the Mac for now (its Windows shader is built on the PC); the drifting everywhere |
 | Fog | on | |
 | Dust | on | dust storms (Duna) |

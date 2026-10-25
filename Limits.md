@@ -29,8 +29,8 @@
   to see), and beyond them Natural Light greys the distance by the weather where the camera is; the grey curtains
   under a storm some way off are the clouds' to draw. A drop is a faint streak added to the picture in the game's
   own particle shader, as bright as the light in front of the camera: not a refraction of what is behind it.
-* **Lying snow on the Mac only** for now: its shader for Windows is built on the PC (until it is, Windows logs "lying
-  snow: not drawn" and shows none). Lying snow is not seen from orbit, where the planet is the game's own far picture,
+* **Lying snow** is drawn on Windows too (since 2026-10-20, its shader built there; seen on Direct3D 11 and OpenGL). It is
+  not seen from orbit, where the planet is the game's own far picture,
   and nothing of it is worked out there. **Drifting snow** is drawn only with the camera within 60 m of the ground; judged
   in motion on 2026-10-19 and made to show (its tufts denser along each streamer's middle, greyer in their depths, drawn
   out along the wind): a streaky veil streaming low over the snow, not yet seen by the owner.
@@ -54,8 +54,10 @@
   sounds (recorded where the game's sound leaves it and measured, not listened to), lightning at night, a real
   city's weather, the wind carrying a craft in flight, and Duna's dust storm (see
   [What was tested](What-was-tested)); on 2026-10-18 the mods as they stood that morning, three skies over the pad
-  alike on Direct3D 11 and OpenGL. What 0.5.0 brought after that (the new cover, the clouds' newer look from afar and from
-  above, lying and drifting snow, the sounds on a craft, EVE's puffs, Scatterer's flare) has been run on the Mac only.
+  alike on Direct3D 11 and OpenGL. Then 0.5.0 on 2026-10-20 and 21, with Scatterer and EVE (fair, cloudy and
+  stormy skies, the shadows, lying snow, the drops on the glass, towering heaps, a thin layer from inside it), and the lumpier
+  heaps with less grain on 2026-10-24, beside Deferred, FAR and KSP Community Fixes too. 0.6.0's weather centre, Doppler and
+  sonic booms have run on the Mac only so far.
   Not run on Linux.
 * **A held "Windy" day** brings the wind aloft down to the ground and makes the day's wind 2.6 times as strong; on a
   calm day that is still not much (2.8 m/s at 10 m at the pad on Windows, with 5 m/s at a kilometre).

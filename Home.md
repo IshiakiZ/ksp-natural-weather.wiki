@@ -5,6 +5,7 @@ snow, storms with lightning and thunder, fog and dust, and a launch go / no go w
 [Keystone](https://github.com/IshiakiZ/ksp-keystone). The short version is on the repository's front page.
 
 * [The long description](The-long-description): everything in full, and what was tried on each system
+* [The weather centre](The-weather-centre): the window of weather data (0.6.0): the observation, maps, the forecast, a sounding, the storms
 * [Settings](Settings): what each one does
 * [How it works](How-it-works): the weather from the place and the clock, where its cloud lies, the wind on craft, what
   falls and lies, the lightning, and what it costs

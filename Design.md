@@ -146,6 +146,11 @@ now.
   wings (`ModuleLiftingSurface`) and control surfaces (`ModuleControlSurface`). In each, the one call that
   adds the frame's velocity (`Krakensbane.GetFrameVelocity`, or `GetFrameVelocityV3f` in the two wing
   modules) is swapped for one that also takes away the wind at that part. Nothing else in the game is touched.
+* **With KSP Community Fixes**: its FlightIntegratorPerf puts drag sums of its own in place of the game's
+  (`UpdateAerodynamics`), which read the frame's velocity once a physics step into a field
+  (`krakensbaneFrameVelocityF`) rather than calling for it; that field is taken for the call there. (Found on the
+  PC with 1.41.1, 2026-10-24: until then the wind no longer pushed on the drag beside it, the wings and control
+  surfaces still did: "drag 0, wings 1, control surfaces 1" in the log, now 1, 1, 1.)
 * **With FAR**: through WindAPI if it is installed (so its winds add to ours), otherwise through FAR's own
   wind slot.
 * **With the Kerbal Weather Project, Advanced Atmosphere Tools or CPWE**: they hold ModularFlightIntegrator's
