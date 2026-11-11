@@ -4,6 +4,12 @@ In the Keystone window (the keystone button on the game's toolbar, or Option-K o
 on Natural Weather's page. Under the settings the page shows the weather where the craft is (or at the space
 centre), the launch go / no go with its rules and forecast, and the box for a city.
 
+Since 0.7.0 (with Keystone 0.11.0) the page has two views, **Simple** and **Advanced**, at its head. Simple shows the
+settings most worth knowing; Advanced shows the fine details as well (marked *Advanced* below), each under the setting it
+refines, and a line at the foot of the Simple view says how many there are. Each fine slider is 1 as installed: a multiple
+of what the mod does, so moving one changes that one thing alone. Searching the window finds fine details in either view.
+With an older Keystone every setting is shown.
+
 | Setting | Installed as | |
 | --- | --- | --- |
 | Natural Weather | on | off: still air and clear skies everywhere, as the game has it |
@@ -26,9 +32,25 @@ centre), the launch go / no go with its rules and forecast, and the box for a ci
 | Cloud light | on | cloud dims the sun and greys the sky (with Natural Light) |
 | Smoke in the wind | on | smoke and explosions (Volumetric Explosions) drift in the weather's wind |
 | Rain, snow, hail | on | what falls, drawn round the camera: rain, snow, ice pellets and hail |
+| *Advanced:* How many raindrops fall | 1 | how many drops are drawn falling past the camera, 0.2 to 3 times as many as the rain has (a downpour is some thousands in view at once). At 3 they cost about 0.7 ms a frame more (measured on Windows in a held downpour) |
+| *Advanced:* How long their streaks are | 1 | how far each falling drop is smeared along its way, 0.25 to 3: 1 as a film camera smears it at 24 frames a second (over a 48th of a second) |
+| *Advanced:* How bright the rain is | 1 | how much of the light about it each drop bends towards the eye, 0.25 to 3: more shows the rain against a bright sky |
+| *Advanced:* How many flakes fall | 1 | how many snowflakes are drawn, 0.2 to 3 times as many as the snow has |
+| *Advanced:* How big the flakes are | 1 | how large each snowflake is drawn, 0.5 to 2.5 |
+| *Advanced:* Splashes | on | raindrops splash where they strike the ground, the pad, the buildings or a craft near the camera (none while the camera goes fast) |
+| *Advanced:* Rainbows | on | a rainbow in sunshine with rain about, opposite the sun |
 | Drops on the camera | on | rain leaves drops on the camera's glass: they sit, run and dry, blown by the air past the glass (since 0.5.0 none in the lee of the camera's own body with the wind behind it; none under water, a sheet of water breaking into drops on coming out; none in orbit); off: the glass stays clear |
+| *Advanced:* How much rain gathers on the glass | 1 | how many drops land on the glass, 0 (none) to 4 times as many as the rain that comes at its face brings. Filmed in a held downpour looking up into it: 22 drops landing a second at 1, 70 at 3, none at 0 |
+| *Advanced:* How big the drops on it are | 1 | how large each drop that lands is, 0.5 to 2 times the rain's own sizes (most under a millimetre across) |
+| *Advanced:* How fast the glass dries | 1 | how quickly the drops dry from their edges and the wet tracks they leave fade, 0.2 to 5: a minute or two for a millimetre drop out of the rain, as installed |
+| *Advanced:* How the air moves them | 1 | how hard the air streaming past the glass pushes the drops along it, 0 (they run only downhill) to 3 |
+| *Advanced:* How readily they run down | 1 | how hard their weight pulls the drops down the glass, 0 (none runs by its weight) to 3 (smaller drops run too) |
 | Wet ground | on | where rain has fallen the ground is darker and shines, and water stands on level ground until it dries |
+| *Advanced:* How wet the ground looks | 1 | how dark and glossy rain makes the ground against how much has fallen, 0 to 2 |
+| *Advanced:* Standing water | 1 | how much water stands on level ground in heavy rain, 0 to 2 |
+| *Advanced:* How fast the ground dries | 1 | how quickly the ground dries once the rain stops, 0.2 to 5: as installed its wetness falls by two thirds in a quarter of an hour, the standing water's in ten minutes |
 | Lightning | on | the flashes drawn and the scene lit by them |
+| *Advanced:* How bright lightning is | 1 | the bolts, and the light they throw on the clouds and the ground, 0.25 to 3 |
 | Thunder | 0.8 | how loud |
 | Rain's sound | 0.6 | how loud (since 0.5.0 louder the faster a craft goes through it; from the cockpit, the drumming on its shell) |
 | Wind's sound | 0.4 | how loud the wind is near the ground, in gusts; and (since 0.5.0) the air rushing past a craft in flight, as hard as it presses on it |
@@ -45,7 +67,7 @@ The clouds' own settings are on the same page, under "Clouds":
 
 | Setting | Installed as | |
 | --- | --- | --- |
-| Clouds | on | the mod's own clouds, drawn as volumes the light goes into, with their shadows; off: none (and EVE's come back) |
+| Clouds | on | the mod's own clouds, drawn as volumes the light goes into, with their shadows; off: none (and EVE's come back; Blackrack's too, and the weather near you then goes by his, the mod's own rain and wet ground drawn in place of his) |
 | Cloud detail | middle | "lower" draws them as far and as tall in longer steps and a smaller picture (since 0.2.2: before, it drew no storm towers); "higher" walks further before giving up and draws the cloud about the camera in a larger picture. Keystone's "Set for speed" (Keystone 0.9.0) puts it at "lower" |
 | How much cloud | 1 | more or less cloud than the weather says |
 | How thick | 1 | how dense a cloud is inside: thicker clouds are darker underneath and hide more |

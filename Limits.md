@@ -92,3 +92,7 @@
   name every frame and made inactive whole, since 0.5.0) and its cloud shadows, from the first frame on a world. EVE's
   city lights stay. Hiding them is a setting: with it off EVE's are drawn as well as these, two skies of cloud; with
   these clouds off, EVE's alone, as without this mod.
+* **Under Blackrack's clouds** (these switched off) the weather goes by his only near the camera, within 12 km. Farther
+  off it is the weather's own: a forecast, the launch window's look round, and the weather centre's map do not see his
+  clouds. On Duna his dust storms are left his, and the weather's own dust is drawn as well. Tried on Kerbin only
+  (Direct3D 11, 2026-11-03); Laythe, Duna, and Natural Light under his clouds not yet.

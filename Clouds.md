@@ -206,6 +206,22 @@ Natural Weather's clouds (`src/NaturalWeather/Clouds*.cs`; shaders `tools/shader
   and shown again only when ours are off for a lasting reason: below). With Scatterer installed EVE's shaders are named
   `Scatterer-EVE/Cloud`, `Scatterer-EVE/GeometryCloudVolumeParticle` and `Scatterer-EVE/ScreenSpaceCloudShadow`. Its city
   lights stay.
+* **Blackrack's volumetric clouds** (his EVE): where these clouds are drawn, his layers on that world are switched off as
+  his own code switches them by the camera's height, so that his rain, his drops on a cockpit's windows, his sounds and his
+  lightning go with them; his wet ground's pass is taken off the cameras. Nothing is destroyed, and all of it is put back
+  when these are switched off. Then his clouds are drawn, and the weather near the camera is read from them twice a second
+  (`HisSky`, through reflection: nothing of his built against). It reads how much cloud each of his layers has at ten
+  heights over the camera and at six places 4 km round it, and from his layers that rain, how much falls under the camera
+  and how often they lighten. Within 12 km of the camera the weather's clouds, rain and storms are those. So are the ice on
+  a craft, the lightning that strikes it, and the light under the clouds that Natural Light is given; the weather's own
+  storms do not flash there. Where the weather's own rain and wet ground are on, his rain and snow, his rain's sound and his
+  wet ground are hidden and the weather's are drawn in their place. To do that his falling fields' thresholds are raised
+  above anything his cloud has, and his kinds' sound turned to nothing, because his layers switch their parts on again
+  every frame; all of it is put back when the weather's are off. His lightning and his drops on a cockpit's windows are
+  left. On Duna his falling fields are dust, and are left his. Seen in his copy on Direct3D 11 on 2026-11-03: his clouds
+  came in on the very frame ours went off and went on the very frame ours came back, never two skies and never none.
+  Under one of his storms the weather rained, called his tower a Cumulonimbus and dimmed the light to nothing, and his
+  rain gave way to the weather's within half a second each way.
 * **Windows**: the shaders are the mod's own. For Direct3D the same shaders are turned into HLSL
   (`tools/unityshaders/Assets/NaturalWeather/`, by `port.py`) and built into `PluginData/clouds-windows.bundle`, which
   the mod uses where it finds it: built on Windows on 2026-10-10 by `tools/unityshaders/windows.py` (Windows' own

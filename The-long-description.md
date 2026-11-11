@@ -120,6 +120,10 @@ sends nothing. Weather data by Open-Meteo.com (CC BY 4.0).
   (told not to draw, never destroyed; a setting), from the first frame on a world and for as long as these are drawn;
   EVE's city lights stay. Scatterer's sun flare goes behind these clouds (on OpenGL not behind a cloud within the near
   camera's 400 m).
+* **Blackrack's volumetric clouds**: hidden where these are drawn, with his rain, his sounds and his wet ground. With
+  these clouds switched off his are drawn instead, and the weather near you goes by his: rain under his rain, ice in his
+  clouds, lightning strikes in his storms, the light dimmed under them. The mod's own rain and wet ground are drawn in
+  place of his; his lightning and his drops on a cockpit's windows stay his.
 * Its clouds are drawn over worlds with ground under their air. Jool has none, and keeps the clouds the game
   (and EVE) draw it with: its weather is wind, rough air and lightning within the cloud.
 * Wind moves craft only with the Harmony mod (HarmonyKSP) installed. Where another mod already puts wind

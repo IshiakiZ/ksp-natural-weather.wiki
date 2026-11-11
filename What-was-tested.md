@@ -400,3 +400,23 @@ the change itself:
 Not looked at: any of it on Windows; EVE's puffs on Direct3D 11 (drawn there from a command buffer); Scatterer's flare on
 Direct3D.
 
+## 2026-11-03: beside Blackrack's volumetric clouds, on Windows
+
+In a copy of the game with Blackrack's clouds and their stock configs (Direct3D 11, 1920 x 1080), on the development build:
+
+* **Switching between his and these**, filmed every frame with the camera held on the sky west of the pad: his clouds
+  came in on the very frame these went off and went on the very frame these came back, never two skies and never none.
+  His wet ground came back with these off. One frame of his first drawing flashed once, in one film of three.
+* **Under one of his storms** (the craft set at 11.4, -83.0 under it): the weather read rain 0.65 and storm 1.00, a
+  Cumulonimbus from 2,035 to 6,595 m under a Cirrus veil, and said it was raining there. The light the camera would be
+  given came out sun 0.00 and grey 1.00. At 4.3 km inside his tower the ice read his cloud's water (no ice built at
+  +1 C, as it should not). At the pad: fair heaps and a high veil, no rain.
+* **His rain and the weather's**, filmed every frame while the weather's rain was switched off and on: with it on, his
+  rain was not drawn and his rain's sound stood at nothing; within half a second of it off his rain fell again and his
+  sound played; within half a second of it on his was gone again. One eased out as the other came in, so no frame was
+  without rain. The motion tool found no jumps and no jitter; the one flicker was a flash of his lightning. His wet ground
+  was off with the weather's on, and back with it off.
+
+Not looked at: Natural Light under his clouds (not installed in that copy; the light read where it would be given),
+Laythe, Duna, OpenGL.
+
